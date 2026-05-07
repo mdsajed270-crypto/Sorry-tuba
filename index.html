@@ -1,0 +1,246 @@
+import { useState, useEffect, useRef } from "react"; import { motion } from "framer-motion"; import { Heart, MessageCircleHeart, Sparkles } from "lucide-react";
+
+export default function SorryWebsite() { const [forgiven, setForgiven] = useState(false); const [typedText, setTypedText] = useState(""); const [showSecret, setShowSecret] = useState(false); const [loveMeter, setLoveMeter] = useState(0); const [gameWon, setGameWon] = useState(false); const audioRef = useRef(null); const [time, setTime] = useState(0);
+
+useEffect(() => { const interval = setInterval(() => { setTime((prev) => prev + 1); }, 1000);
+
+return () => clearInterval(interval);
+
+}, []);
+
+const floatingHearts = Array.from({ length: 25 });
+
+const fullText = "Tuba... I genuinely missed you the whole day 🥹💗";
+
+useEffect(() => { let index = 0;
+
+const typing = setInterval(() => {
+  setTypedText(fullText.slice(0, index));
+  index++;
+
+  if (index > fullText.length) clearInterval(typing);
+}, 80);
+
+return () => clearInterval(typing);
+
+}, []);
+
+useEffect(() => { const meter = setInterval(() => { setLoveMeter((prev) => { if (prev >= 100) { clearInterval(meter); return 100; } return prev + 1; }); }, 40);
+
+return () => clearInterval(meter);
+
+}, []);
+
+return ( <div className="relative overflow-hidden min-h-screen bg-gradient-to-br from-[#140021] via-[#2b003d] to-[#0f172a] flex items-center justify-center p-6 text-white"> {floatingHearts.map((_, i) => ( <motion.div key={i} initial={{ y: 700, x: Math.random() * 1400, opacity: 0, scale: 0.5, }} animate={{ y: -200, opacity: [0, 1, 0], scale: [0.5, 1.2, 0.8], }} transition={{ duration: 8 + Math.random() * 5, repeat: Infinity, delay: Math.random() * 6, }} className="absolute text-pink-400" > <Heart size={22} fill="currentColor" /> </motion.div> ))}
+
+<motion.div
+    initial={{ opacity: 0, scale: 0.8, y: 50 }}
+    animate={{ opacity: 1, scale: 1, y: 0 }}
+    transition={{ duration: 1 }}
+    className="backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl rounded-[40px] w-full max-w-4xl overflow-hidden"
+  >
+    <div className="grid md:grid-cols-2">
+      <div className="p-10 flex flex-col justify-center bg-gradient-to-br from-pink-500/20 to-purple-500/10 border-r border-white/10">
+        <motion.h1
+          animate={{ scale: [1, 1.03, 1] }}
+          transition={{ repeat: Infinity, duration: 2 }}
+          className="text-5xl md:text-6xl font-black leading-tight mb-6"
+        >
+          Hey
+          <br />
+          Tuba 💗
+        </motion.h1>
+
+        <div className="mb-6 bg-pink-400/10 border border-pink-200/10 rounded-2xl p-4 text-pink-100 font-mono min-h-[80px]">
+          {typedText}
+          <span className="animate-pulse">|</span>
+        </div>
+
+        <p className="text-lg text-gray-200 leading-relaxed mb-6">
+          I know you’re upset because I disappeared the whole day 😭
+          <br />
+          And honestly… you deserved better than dry silence.
+          <br />
+          So instead of sending a boring text,
+          I made this little website just for you.
+        </p>
+
+        <div className="mb-6">
+          <p className="text-pink-200 mb-2 font-semibold">Friendship Meter 💖</p>
+          <div className="w-full h-5 bg-white/10 rounded-full overflow-hidden">
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: `${loveMeter}%` }}
+              className="h-full bg-gradient-to-r from-pink-400 to-rose-300"
+            />
+          </div>
+          <p className="text-sm text-pink-100 mt-2">{loveMeter}% Unbreakable Friendship</p>
+        </div>
+
+        <div className="flex items-center gap-3 bg-white/10 rounded-2xl p-4 border border-white/10">
+          <MessageCircleHeart className="text-pink-300" />
+          <div>
+            <p className="font-semibold">Time spent regretting it:</p>
+            <p className="text-pink-200">{time} seconds ⏳</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="p-10 flex flex-col justify-center relative">
+        {!forgiven ? (
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="space-y-6"
+          >
+            <div className="flex items-center gap-2 text-pink-300 font-semibold text-xl">
+              <Sparkles size={22} />
+              Official Apology Section
+            </div>
+
+            <div className="bg-white/10 border border-white/10 rounded-3xl p-6 text-gray-100 leading-loose shadow-inner">
+              Dear my favorite human,
+              <br />
+              I’m genuinely sorry for not texting you all day.
+              <br />
+              You matter to me more than random distractions,
+              and I never want you to feel ignored.
+              <br />
+              You’re literally one of the brightest parts of my day.
+              <br />
+              So please don’t stay angry forever 🥹
+            </div>
+
+            <div className="bg-pink-400/10 border border-pink-200/10 rounded-3xl p-5 mt-4">
+              <h3 className="text-xl font-bold text-pink-200 mb-3">
+                Mini Game 🎮
+              </h3>
+
+              {!gameWon ? (
+                <>
+                  <p className="text-sm text-gray-200 mb-4">
+                    Click the pink heart to restore friendship 💗
+                  </p>
+
+                  <motion.button
+                    whileHover={{ scale: 1.2 }}
+                    whileTap={{ scale: 0.9 }}
+                    onClick={() => setGameWon(true)}
+                    className="text-pink-300"
+                  >
+                    <Heart size={60} fill="currentColor" />
+                  </motion.button>
+                </>
+              ) : (
+                <motion.p
+                  initial={{ opacity: 0, scale: 0.7 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="text-pink-100 font-semibold"
+                >
+                  Friendship Successfully Repaired 💖✨
+                </motion.p>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 pt-5">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => setForgiven(true)}
+                className="bg-pink-500 hover:bg-pink-600 transition-all py-4 rounded-2xl font-bold shadow-xl"
+              >
+                Forgive Me 🥺
+              </motion.button>
+
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => alert("Okay okay 😭 I deserve the attitude... but I’ll fix this 💗")}
+                className="bg-white/10 border border-white/10 hover:bg-white/20 transition-all py-4 rounded-2xl font-bold"
+              >
+                Still Angry 😤
+              </motion.button>
+            </div>
+
+            <button
+              onClick={() => setShowSecret(!showSecret)}
+              className="mt-5 text-sm text-pink-200 underline underline-offset-4 hover:text-white transition-all"
+            >
+              Open Hidden Message 🔐
+            </button>
+
+            {showSecret && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-4 bg-pink-500/10 border border-pink-300/10 rounded-2xl p-5 text-pink-100 italic leading-relaxed"
+              >
+                Tuba… honestly the whole day felt weird without talking to you.
+                <br />
+                I kept checking my phone hoping to see your messages.
+                <br />
+                I really missed you more than I can explain 🥹💗
+              </motion.div>
+            )}
+
+            <div className="mt-8">
+              <p className="text-pink-200 text-sm mb-2">
+                Add Your MP3 Song 🎵
+              </p>
+
+              <input
+                type="file"
+                accept="audio/mp3,audio/*"
+                onChange={(e) => {
+                  const file = e.target.files[0];
+                  if (file && audioRef.current) {
+                    audioRef.current.src = URL.createObjectURL(file);
+                    audioRef.current.play();
+                  }
+                }}
+                className="text-sm text-gray-200"
+              />
+
+              <audio ref={audioRef} controls className="mt-4 w-full" />
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.7 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="text-center"
+          >
+            <motion.div
+              animate={{ rotate: [0, 10, -10, 0] }}
+              transition={{ repeat: Infinity, duration: 2 }}
+              className="flex justify-center mb-6"
+            >
+              <Heart size={90} fill="currentColor" className="text-pink-400" />
+            </motion.div>
+
+            <h2 className="text-4xl font-black text-pink-300 mb-4">
+              YAYYY 💖
+            </h2>
+
+            <p className="text-lg text-gray-200 leading-relaxed">
+              Thank you for forgiving your dumb bestfriend 😭
+              <br />
+              I promise next time I disappear,
+              I’ll at least leave warning signs.
+            </p>
+
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ repeat: Infinity, duration: 2 }}
+              className="mt-8 text-pink-200 text-sm italic"
+            >
+              Friendship restored successfully ✨
+            </motion.div>
+          </motion.div>
+        )}
+      </div>
+    </div>
+  </motion.div>
+</div>
+
+); }
